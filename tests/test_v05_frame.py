@@ -69,3 +69,25 @@ def test_two_mm_card_fits_nominally_but_not_under_slot_tolerances():
     result = evaluate(replace(Frame(guide_height=50, stand_off=5.25), card=2))
     assert result['minimum_slot_face_clearance_mm'] < 0
     assert not result['slot_fit_pass']
+
+
+def test_candidate_frame_and_coupon_are_connected_step_solids(tmp_path):
+    import cadquery as cq
+    from monkey_carousel.v05_preview import frame_solid, slot_coupon
+
+    for name, part, dimensions in [
+        ('frame', frame_solid(), (155, 10.5, 107.75)),
+        ('coupon', slot_coupon(), (5.5, 10.5, 25)),
+    ]:
+        path = tmp_path / f'{name}.step'
+        cq.exporters.export(part, str(path))
+        reloaded = cq.importers.importStep(str(path)).val()
+        assert reloaded.isValid() and len(reloaded.Solids()) == 1
+        box = reloaded.BoundingBox()
+        assert (box.xlen, box.ylen, box.zlen) == pytest.approx(dimensions)
+    # Left rail cross-section: rear and front lips enclose an unobstructed
+    # 2.5 mm slot in which the card's edge can travel.
+    coupon = slot_coupon().val()
+    assert coupon.isInside(cq.Vector(17, -7.5, 120))
+    assert not coupon.isInside(cq.Vector(17, -9.5, 120))
+    assert coupon.isInside(cq.Vector(17, -11.5, 120))
