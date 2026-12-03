@@ -1,0 +1,50 @@
+{
+  "dome_180": {
+    "sectors": 12,
+    "tiers": 2,
+    "nominal_parts": 24,
+    "uncut_sector_bbox_mm": [
+      164.8963047654292,
+      127.85660828064525,
+      213.0
+    ],
+    "max_tier_height_mm": 106.5,
+    "plate_and_seam_validation": false
+  },
+  "dome_256": {
+    "sectors": 8,
+    "tiers": 1,
+    "nominal_parts": 8,
+    "uncut_sector_bbox_mm": [
+      168.47023973654063,
+      189.04561558835434,
+      213.0
+    ],
+    "max_tier_height_mm": 213.0,
+    "plate_and_seam_validation": false
+  },
+  "base_180": {
+    "sectors": 12,
+    "tiers": 1,
+    "nominal_parts": 12,
+    "uncut_sector_bbox_mm": [
+      23.768911606092445,
+      126.30369401003011,
+      35.0
+    ],
+    "max_tier_height_mm": 35.0,
+    "plate_and_seam_validation": false
+  },
+  "base_256": {
+    "sectors": 8,
+    "tiers": 1,
+    "nominal_parts": 8,
+    "uncut_sector_bbox_mm": [
+      33.35546658742663,
+      186.7495149941638,
+      35.0
+    ],
+    "max_tier_height_mm": 35.0,
+    "plate_and_seam_validation": false
+  }
+}

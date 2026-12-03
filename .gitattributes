@@ -9,3 +9,5 @@ outputs/v04/*.step binary
 outputs/v04/*.glb binary
 outputs/v04/*.svg binary
 outputs/v04/*.csv text eol=lf
+outputs/v05/*.step binary
+outputs/v05/*.glb binary
